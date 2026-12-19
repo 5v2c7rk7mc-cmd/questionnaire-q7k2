@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלון היכרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* שאלון היכרות ללקוח - בפלטת "The Ledger" של בית הספר לוייב-קודינג.
+   קרם חם, ירוק יער וזהב. Brass (זהב כהה) רק על רקע בהיר, Butter (זהב בהיר) רק על רקע כהה.
+   לא לשנות את הקובץ הזה. ממלאים רק את האובייקט Q בסוף. */
+:root{
+  --bone:#F2EDE1; --card:#F8F5EC; --sand:#DCD3BF; --sand-2:#E9E2D3;
+  --forest:#0E3B2E; --forest-lift:#1A5E46; --ink:#14201B;
+  --stone:#5F5C50; --brass:#8F631A; --butter:#F0C567; --signal:#F7A426; --brick:#9B4536;
+  --brand:var(--forest);
+  --text:#22382F; --line:rgba(14,59,46,.13); --field:#FFFDF8;
+  --r:12px; --r-sm:8px;
+  --shadow:0 10px 30px -18px rgba(14,59,46,.35);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bone);color:var(--text);direction:rtl;
+  font-family:'Rubik',system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16.5px;line-height:1.65;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 24px 72px}
+h1,h2,h3{color:var(--forest);margin:0;line-height:1.3;letter-spacing:-.01em}
+h1:focus,h2:focus{outline:none}
+.kicker{font-size:12.5px;letter-spacing:.14em;font-weight:700;color:var(--brass);margin:0 0 8px}
+.rule{height:3px;width:44px;border-radius:2px;background:var(--brass);margin:0 0 16px}
+.num{font-variant-numeric:tabular-nums}
+.nojs{max-width:780px;margin:24px auto;padding:16px 20px;background:var(--card);border:1px solid var(--brick);border-radius:var(--r);color:var(--brick)}
+
+/* ראש דביק: מיתוג + התקדמות */
+.top{position:sticky;top:0;z-index:30;background:rgba(242,237,225,.95);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top-in{max-width:780px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.lockup{display:flex;align-items:center;gap:10px;min-width:0}
+.lockup img{height:38px;width:auto;max-width:150px;object-fit:contain;display:block;border-radius:8px}
+.lockup .l-init{width:38px;height:38px;border-radius:10px;background:var(--brand);color:var(--butter);
+  display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.lockup .l-txt{min-width:0}
+.lockup .l-name{display:block;font-size:15.5px;font-weight:700;color:var(--forest);line-height:1.25}
+.lockup .l-tag{display:block;font-size:12.5px;color:var(--stone);line-height:1.35}
+.prog{flex:1 1 260px;min-width:0}
+.prog-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--stone);margin-bottom:6px}
+.prog-meta b{color:var(--forest);font-weight:600}
+.saved{color:var(--forest-lift);font-weight:600;opacity:0;transition:opacity .3s;margin-inline-end:8px}
+.saved.show{opacity:1}
+.bar{height:7px;border-radius:99px;background:var(--sand-2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--brand);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+
+/* מסך פתיחה */
+.hero{background:var(--brand);background:radial-gradient(130% 120% at 85% 0%, color-mix(in srgb, var(--brand) 70%, #2a8a66) 0%, var(--brand) 58%);
+  color:var(--bone);border-radius:18px;padding:46px 44px 40px;margin-top:28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto auto -80px -80px;width:240px;height:240px;border-radius:50%;
+  border:1px solid rgba(240,197,103,.18);pointer-events:none}
+.hero .kicker{color:var(--butter)}
+.hero .rule{background:var(--butter)}
+.hero h1{color:var(--bone);font-size:34px;font-weight:800;max-width:620px;text-wrap:balance}
+.hero .sub{color:var(--sand);font-size:17.5px;margin:12px 0 0;max-width:600px;white-space:pre-line}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.facts li{background:rgba(242,237,225,.08);border:1px solid rgba(242,237,225,.16);border-radius:var(--r-sm);
+  padding:7px 14px;color:var(--sand);font-size:14px}
+.facts b{color:var(--butter);font-size:19px;font-weight:700;margin-inline-end:4px}
+.card{background:var(--card);border:1px solid var(--sand);border-radius:var(--r);padding:20px 22px}
+.privacy{display:flex;gap:14px;align-items:flex-start;margin-top:16px}
+.privacy .ic{flex:none;width:40px;height:40px;border-radius:10px;background:rgba(14,59,46,.08);color:var(--forest);display:grid;place-items:center}
+.privacy .pv-t{display:block;font-weight:700;color:var(--forest)}
+.privacy p{margin:2px 0 0;color:var(--stone);font-size:15px}
+.card.warn{margin-top:16px;border-color:var(--brick);color:var(--brick);font-weight:500}
+.toc{margin-top:16px}
+.toc h2{font-size:18px;margin-bottom:12px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:t}
+.toc li{display:flex;align-items:center;gap:12px;counter-increment:t}
+.toc li::before{content:counter(t);flex:none;width:28px;height:28px;border-radius:7px;background:var(--brand);color:var(--bone);
+  display:grid;place-items:center;font-size:13px;font-weight:700}
+.toc .t-name{flex:1;font-weight:500;color:var(--forest)}
+.toc .t-n{font-size:13px;color:var(--stone);white-space:nowrap}
+.from{margin:18px 0 0;font-size:14px;color:var(--stone);text-align:center}
+.from b{color:var(--forest);font-weight:600}
+
+/* חלקים ושאלות */
+.step{padding-top:34px}
+.step-head h2{font-size:27px;font-weight:700}
+.step-intro{color:var(--stone);margin:8px 0 0;white-space:pre-line}
+.qs{display:grid;gap:14px;margin-top:22px}
+.q{scroll-margin-top:140px;transition:border-color .2s,box-shadow .2s}
+.q.missing{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
+.fs{border:0;margin:0;padding:0;min-width:0}
+.q-label{display:block;width:100%;padding:0;margin:0 0 2px;font-weight:600;font-size:17px;color:var(--forest);line-height:1.5}
+.q-num{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:var(--sand-2);
+  color:var(--brass);font-size:13px;font-weight:700;margin-inline-end:10px;vertical-align:1px;font-variant-numeric:tabular-nums}
+.req{display:inline-block;margin-inline-start:8px;font-size:11.5px;font-weight:700;color:var(--brick);background:rgba(155,69,54,.1);
+  border-radius:5px;padding:1px 7px;vertical-align:2px}
+.q-hint{margin:4px 0 0;color:var(--stone);font-size:14.5px}
+.q-ex{margin:6px 0 0;color:var(--stone);font-size:14px;border-inline-start:3px solid var(--sand);padding-inline-start:10px}
+.q-ex .ex-l{font-weight:600;color:var(--brass)}
+.q-miss{margin:10px 0 0;color:var(--brick);font-size:14px;font-weight:600}
+.field{display:block;width:100%;margin-top:12px;font:inherit;font-size:16px;color:var(--ink);background:var(--field);
+  border:1px solid var(--sand);border-radius:var(--r-sm);padding:11px 13px;line-height:1.55;transition:border-color .15s,box-shadow .15s}
+textarea.field{resize:vertical;min-height:92px}
+textarea.field.small{min-height:62px}
+.field:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(143,99,26,.22)}
+.sub-l{display:block;margin-top:12px;font-size:14px;font-weight:500;color:var(--stone)}
+.sub-l + .field{margin-top:6px}
+
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;background:var(--field);border:1px solid var(--sand);
+  border-radius:var(--r-sm);cursor:pointer;line-height:1.45;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--forest-lift)}
+.opt input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand);cursor:pointer}
+.opt input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.opt.on{border-color:var(--brand);background:rgba(14,59,46,.06);box-shadow:inset 0 0 0 1px var(--brand)}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.scale-wrap{display:inline-flex;flex-direction:column;max-width:100%}
+.pill{position:relative;cursor:pointer}
+.pill .vh{position:absolute;top:0;inset-inline-start:0;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.pill .pv{display:grid;place-items:center;min-width:48px;height:44px;padding:0 16px;border:1px solid var(--sand);border-radius:var(--r-sm);
+  background:var(--field);font-weight:600;color:var(--forest);transition:background .15s,border-color .15s,color .15s;font-variant-numeric:tabular-nums}
+.pill:hover .pv{border-color:var(--forest-lift)}
+.pill input:checked + .pv{background:var(--brand);border-color:var(--brand);color:var(--bone)}
+.pill input:focus-visible + .pv{outline:3px solid var(--brass);outline-offset:2px}
+.scale-ends{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:13px;color:var(--stone)}
+
+/* כפתורים */
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;line-height:1.3;
+  text-decoration:none;cursor:pointer;border-radius:10px;padding:13px 22px;border:1px solid transparent;text-align:center;
+  transition:transform .12s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.btn svg{flex:none}
+.btn.primary{background:var(--brand);color:var(--bone)}
+.btn.primary:hover{box-shadow:0 10px 24px -12px rgba(14,59,46,.75)}
+.btn.ghost{background:transparent;color:var(--forest);border-color:var(--sand)}
+.btn.ghost:hover{background:var(--sand-2)}
+.btn.signal{background:var(--signal);color:var(--ink)}
+.btn.signal:hover{box-shadow:0 10px 26px -10px rgba(247,164,38,.75)}
+.btn.on-dark{background:rgba(242,237,225,.08);color:var(--bone);border-color:rgba(242,237,225,.24)}
+.btn.on-dark:hover{background:rgba(242,237,225,.16)}
+.btn.danger{color:var(--brick)}
+.btn.link{padding:4px 6px;font-size:14px;font-weight:600;color:var(--brass);background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+
+/* סיום ושליחה */
+.sum{margin-top:20px}
+.sum-top{margin:0;font-size:17px;color:var(--forest)}
+.sum-top b{font-size:24px}
+.miss-box{margin-top:12px;background:rgba(155,69,54,.07);border:1px solid rgba(155,69,54,.3);border-radius:var(--r-sm);padding:12px 14px;color:var(--brick)}
+.jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border:1px solid rgba(155,69,54,.4);background:var(--field);color:var(--brick);border-radius:99px;padding:4px 12px}
+.chip:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.ok-note{margin:8px 0 0;color:var(--forest-lift);font-weight:600}
+.sec-sum{list-style:none;margin:14px 0 0;padding:0}
+.sec-sum li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:7px 0}
+.sec-sum .s-name{flex:1;color:var(--forest);min-width:0}
+.sec-sum .s-n{font-size:13.5px;color:var(--stone)}
+.send{margin-top:16px;background:var(--ink);color:var(--bone);border-radius:16px;padding:28px 26px}
+.send .kicker{color:var(--butter)}
+.send .rule{background:var(--butter)}
+.send h3{color:var(--bone);font-size:22px}
+.send p{color:var(--sand);margin:8px 0 0}
+.send .btn:focus-visible{outline-color:var(--butter)}
+.send-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.how{margin:18px 0 0;padding-inline-start:20px;color:var(--sand);font-size:14.5px;display:grid;gap:6px}
+.how b{color:var(--bone)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:max-content;max-width:min(92vw,560px);z-index:60;
+  background:var(--ink);color:var(--bone);font-weight:500;font-size:15px;padding:12px 18px;border-radius:10px;text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:none}
+
+dialog.manual{border:1px solid var(--sand);border-radius:16px;padding:24px;width:min(92vw,620px);max-width:none;
+  background:var(--card);color:var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog.manual::backdrop{background:rgba(20,32,27,.55)}
+dialog.manual h3{font-size:20px}
+dialog.manual p{color:var(--stone);margin:8px 0 0}
+dialog.manual textarea{height:240px;resize:vertical}
+.m-status{min-height:1.5em;font-weight:600;color:var(--forest-lift) !important}
+.m-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* גרסת הדפסה: נבנית לבד לפני הדפסה */
+.printout{display:none}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px 56px}
+  .top-in{padding:10px 16px}
+  .lockup .l-tag{display:none}
+  .hero{padding:32px 22px 28px;border-radius:14px;margin-top:18px}
+  .hero h1{font-size:26px}
+  .hero .sub{font-size:16px}
+  .card{padding:16px}
+  .step{padding-top:26px}
+  .step-head h2{font-size:23px}
+  .q-label{font-size:16px}
+  .nav .btn{flex:1 1 auto}
+  .send{padding:22px 18px}
+  .send-btns .btn{flex:1 1 100%}
+  .tools .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+@media (forced-colors:active){.field:focus{outline:2px solid CanvasText}.pill input:checked + .pv{outline:2px solid CanvasText}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:12pt;line-height:1.5}
+  .top,#app,.toast,dialog,.nojs{display:none !important}
+  .printout{display:block}
+  .p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--forest);padding-bottom:10px;margin-bottom:6px}
+  .p-meta{text-align:left;font-size:10.5pt;color:var(--stone)}
+  .p-meta b{color:var(--forest)}
+  .p-sec h2{font-size:15pt;margin:18px 0 4px;color:var(--forest);break-after:avoid}
+  .p-q{break-inside:avoid;padding:8px 0;border-bottom:1px solid #DDD6C6}
+  .p-qt{margin:0;font-weight:600;color:var(--forest)}
+  .p-opts{margin:3px 0 0;color:var(--stone);font-size:10.5pt}
+  .p-a{margin:4px 0 0;white-space:pre-wrap}
+  .p-blank{height:34px;border-bottom:1px dotted #AAA}
+  .p-blank.tall{height:80px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<noscript><div class="nojs">כדי למלא את השאלון צריך לפתוח את הקובץ בדפדפן (Chrome, Safari, Edge או Firefox).</div></noscript>
+<header class="top">
+  <div class="top-in">
+    <div id="lockup"></div>
+    <div class="prog" id="prog" hidden>
+      <div class="prog-meta"><span id="stepLabel"></span><span><span class="saved" id="savedNote">✓ נשמר</span><b class="num" id="progCount"></b></span></div>
+      <div class="bar" id="bar" role="progressbar" aria-label="התקדמות בשאלון" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<div class="printout" id="printout"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="manual" id="manual" aria-labelledby="mTitle">
+  <h3 id="mTitle">מעתיקים ידנית</h3>
+  <p>הדפדפן לא אפשר העתקה אוטומטית. מסמנים את כל הטקסט ומעתיקים. בטלפון: לחיצה ארוכה ואז "בחר הכל". במחשב: <bdi>Ctrl+A</bdi> ואז <bdi>Ctrl+C</bdi>.</p>
+  <textarea class="field" id="mText" readonly aria-label="התשובות שלכם"></textarea>
+  <p class="m-status" id="mStatus" role="status" aria-live="polite"></p>
+  <div class="m-actions">
+    <button type="button" class="btn primary" id="mCopy">נסו להעתיק שוב</button>
+    <a class="btn signal" id="mGo" href="#" rel="noopener" hidden></a>
+    <button type="button" class="btn ghost" id="mClose">סגירה</button>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   ממלאים רק את האובייקט הזה. הדוגמה כאן מוחלפת כולה.
+   סוגי שאלות: short | long | single | multi | scale | yesno
+   ============================================================ */
+const Q = {
+  brand: {
+    name: "נדב",
+    tagline: "",
+    owner: "",
+    whatsapp: "",              // לשם נשלחות התשובות בוואטסאפ. ריק = בלי כפתור וואטסאפ
+    email: "",                 // לשם נשלחות התשובות במייל. ריק = בלי כפתור מייל
+    logo: "",                  // קישור לתמונה. ריק = האות הראשונה של שם העסק
+    color: ""                  // צבע מותג כהה, למשל "#1F3A5F". ריק = ירוק יער
+  },
+  client: { name: "ענבל אלמוזנינו", contact: "ענבל" },
+  form: {
+    title: "כמה שאלות לפני שמתחילים",
+    intro: "כדי להציע מערכת שבאמת תקל עליכן, חשוב להבין איך העבודה מתנהלת היום, מההחלטה להוציא ספר ועד שהוא אצל הקוראת. אין תשובות נכונות או לא נכונות, ומה שלא בטוח אפשר לדלג. התשובות יעזרו למקד את הפגישה במה שחשוב לך.",
+    minutes: null,
+    thanks: "תודה, ענבל! התשובות יעזרו להגיע לפגישה ממוקדים, ולשאול רק את מה שחשוב."
+  },
+  sections: [
+    { title: "העסק שלכן", intro: "על ההוצאות והספרים כבר קראתי. כאן חשוב להבין מה המערכת צריכה לשרת.", questions: [
+      { type: "single", q: "בשביל מה המערכת?", options: ["שלוש ההוצאות יחד", "רק אחת מההוצאות", "העבודה שלי כסופרת", "גם ההוצאות וגם העבודה שלי כסופרת"], other: true, detail: "אם רק אחת מההוצאות, איזו?", required: true },
+      { type: "single", q: "כמה ספרים חדשים יוצאים בשנה, בכל ההוצאות יחד?", options: ["עד 10", "11 עד 25", "26 עד 50", "יותר מ-50"] },
+      { type: "long", q: "מה הכי מציק לך היום בניהול העסק? ומה זה עולה לכן, בזמן או בכסף?", example: "אני מבלה שעות בשבוע בלברר מול כולם איפה כל ספר עומד.", required: true },
+      { type: "multi", q: "מה מתפספס היום?", options: ["תאריכי הגשה שנדחים בלי ששמים לב", "משימות שנופלות בין הכיסאות", "תשלומים שנשכחים", "פניות של קוראות או סופרות שלא נענות", "מידע שרק אחת מאיתנו יודעת"], other: true }
+    ]},
+    { title: "הדרך של ספר", questions: [
+      { type: "long", q: "מה קורה מהרגע שמחליטות להוציא ספר ועד שהוא מגיע לקוראות? צעד אחרי צעד.", hint: "אפשר לבחור ספר אחד שיצא לאחרונה ולספר עליו.", example: "קונות זכויות, שולחות לתרגום, עריכה, עטיפה, דפוס, ואז קמפיין השקה.", required: true },
+      { type: "multi", q: "איפה עוקבות היום אחרי כל זה?", options: ["וואטסאפ", "מייל", "אקסל או גוגל שיטס", "מחברת או יומן נייר", "תוכנה לניהול משימות", "הכל בראש"], other: true, detail: "אם יש תוכנה, איך קוראים לה?" },
+      { type: "multi", q: "באילו שלבים ספר נתקע בדרך כלל?", options: ["קניית זכויות וחוזים", "תרגום", "עריכה והגהה", "עטיפה ועימוד", "דפוס", "שיווק והשקה"], other: true, detail: "למי או למה מחכים שם?" }
+    ]},
+    { title: "מכירות, כסף וקוראות", questions: [
+      { type: "multi", q: "איפה הספרים נמכרים?", options: ["רשתות וחנויות ספרים", "אתר שלנו", "ספרים דיגיטליים", "ספרי אודיו", "ירידים ואירועים"], other: true, detail: "איך יודעות כמה נמכר בכל מקום?" },
+      { type: "single", q: "איך מחשבים היום כמה מגיע לסופרות ולבעלי הזכויות?", options: ["ידנית, באקסל", "בתוכנה", "רואה החשבון או הנהלת החשבונות", "אין צורך בחישוב כזה"], other: true, detail: "כל כמה זמן, וכמה זמן זה לוקח?" },
+      { type: "multi", q: "איפה אתן בקשר עם קהילת הקוראות?", options: ["קבוצת פייסבוק", "אינסטגרם", "וואטסאפ", "רשימת תפוצה במייל", "מפגשים ואירועים"], other: true, detail: "יש רשימה מסודרת של קוראות? אם כן, איפה היא שמורה?" }
+    ]},
+    { title: "מי עובד עם זה", questions: [
+      { type: "multi", q: "מי ישתמש במערכת?", options: ["רק אני", "שלוש השותפות", "עובדות ועובדים קבועים", "מתרגמות, עורכות ומעצבות חיצוניות", "סופרות", "קוראות"], other: true, detail: "כמה אנשים מכל סוג, בערך?" },
+      { type: "yesno", q: "יש מידע שלא כולם צריכים לראות?", example: "מתרגמת רואה רק את הספרים שלה, ולא רואה סכומים.", detail: "אם כן, מה ומי לא צריך לראות?" }
+    ]},
+    { title: "מה המערכת צריכה לעשות", questions: [
+      { type: "long", q: "אם המערכת הייתה עושה ביום הראשון רק שלושה דברים, מה הם?", example: "להראות איפה כל ספר עומד, להזכיר תאריכי הגשה, ולרכז את כל החוזים.", required: true },
+      { type: "multi", q: "מה היית רוצה שיקרה לבד?", options: ["תזכורת לפני תאריך הגשה", "התראה כשספר מתעכב", "תזכורת לפני שחוזה או זכויות מסתיימים", "סיכום מכירות קבוע", "הודעה לקוראות כשיוצא ספר חדש"], other: true },
+      { type: "multi", q: "באילו תוכנות ואפליקציות אתן כבר משתמשות?", options: ["יומן גוגל", "וואטסאפ עסקי", "תוכנת חשבוניות", "חנות באתר", "מערכת לשליחת מיילים לקוראות", "תוכנה לניהול מלאי"], other: true, detail: "שמות התוכנות, אם זכור לך" }
+    ]},
+    { title: "ומה קורה כש...", intro: "כאן חשוב מה קורה היום בפועל, לא מה היה אמור לקרות.", questions: [
+      { type: "single", q: "ומה קורה היום כשמתרגמת או עורכת מאחרת בהגשה?", options: ["מגלות רק כשהתאריך עובר", "היא מודיעה מראש, ומזיזות את הכל ידנית", "יש מרווח מתוכנן מראש", "תאריך היציאה נדחה"], other: true },
+      { type: "single", q: "ומה קורה היום כשספר עומד להיגמר במלאי?", options: ["מגלות כשחנות או קוראת מבקשת", "מישהי בודקת באופן קבוע", "המפיץ מודיע לנו", "מקבלות התראה מתוכנה"], other: true },
+      { type: "single", q: "ומה קורה היום כשחוזה או זכויות על ספר עומדים להסתיים?", options: ["מישהי זוכרת", "רשום ביומן או בטבלה", "בעלי הזכויות או הסוכנות מזכירים", "עוד לא קרה"], other: true },
+      { type: "single", q: "ומה קורה היום כשצריך אישור של שותפה, והיא לא זמינה?", options: ["מחכים לה", "אחת האחרות מחליטה", "לכל אחת יש תחום שהיא מחליטה בו לבד"], other: true }
+    ]},
+    { title: "לסיום", questions: [
+      { type: "long", q: "יש משהו שאתן עושות היום ידנית, וחולמות שיקרה לבד?", example: "בסוף כל חודש אני אוספת נתוני מכירות מכמה מקומות ומעתיקה לטבלה אחת." }
+    ]}
+  ]
+};
+
+/* ===================== מכאן והלאה לא נוגעים ===================== */
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const trim = v => String(v == null ? "" : v).trim();
+  const safeUrl = u => { try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) || /^data:image\//i.test(x.href) ? x.href : ""; } catch(e){ return ""; } };
+  const B = Q.brand || {}, C = Q.client || {}, F = Q.form || {};
+  const today = new Date().toLocaleDateString("he-IL");
+  const owner = trim(B.owner) || trim(B.name);
+  const first = owner.split(/\s+/)[0] || "";
+
+  const SVG = p => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
+  const I_LOCK = SVG('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
+  const I_COPY = SVG('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>');
+  const I_CHAT = SVG('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/>');
+  const I_MAIL = SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
+  const I_PRINT = SVG('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>');
+
+  /* צבע מותג: רק צבע כהה, כדי שטקסט בהיר עליו יישאר קריא */
+  (function(){
+    if (!B.color) return;
+    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(trim(B.color));
+    if (!m) { console.warn("צבע מותג לא תקין (צריך HEX, למשל #1F3A5F). נשאר הצבע של התבנית."); return; }
+    let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x);
+    const ch = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4));
+    const L = .2126 * ch[0] + .7152 * ch[1] + .0722 * ch[2];
+    if (L > .15) { console.warn("צבע המותג בהיר מדי. נשאר הצבע של התבנית."); return; }
+    document.documentElement.style.setProperty("--brand", "#" + h);
+  })();
+
+  /* נרמול השאלות */
+  const TYPES = ["short", "long", "single", "multi", "scale", "yesno"];
+  const SECS = (Array.isArray(Q.sections) ? Q.sections : []).filter(s => s && Array.isArray(s.questions) && s.questions.length);
+  const ALL = []; let n = 0;
+  SECS.forEach((s, si) => s.questions.forEach((q, qi) => {
+    if (!q || typeof q !== "object") q = s.questions[qi] = { type: "long", q: String(q == null ? "" : q) };
+    if (!TYPES.includes(q.type)) { console.warn("סוג שאלה לא מוכר, מוצג כטקסט ארוך:", q.type); q.type = "long"; }
+    if ((q.type === "single" || q.type === "multi") && !(Array.isArray(q.options) && q.options.length)) { console.warn("שאלת בחירה בלי options, מוצגת כטקסט ארוך:", q.q); q.type = "long"; }
+    if (q.type === "scale") {
+      let mn = parseInt(q.min, 10), mx = parseInt(q.max, 10);
+      mn = isNaN(mn) ? 1 : Math.max(0, Math.min(1, mn));
+      mx = isNaN(mx) ? 5 : Math.max(mn + 2, Math.min(10, mx));
+      q._min = mn; q._max = mx;
+    }
+    n++; ALL.push({ si, qi, n, q, k: si + "." + qi, id: si + "-" + qi });
+  }));
+  const BYK = {}; ALL.forEach(it => { BYK[it.k] = it; });
+  const FIN = SECS.length + 1;
+
+  /* שמירה בדפדפן בלבד */
+  const hash = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const KEY = "cq-" + hash(JSON.stringify([C.name || "", F.title || "", SECS.map(s => [s.title, s.questions.map(q => [q.type, q.q, q.options || []])])])) + "-v1";
+  let canStore = true;
+  try { localStorage.setItem(KEY + "-t", "1"); localStorage.removeItem(KEY + "-t"); } catch(e) { canStore = false; }
+  let S = { a: {}, step: 0 };
+  if (canStore) { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && typeof x === "object" && x.a && typeof x.a === "object") S = { a: x.a, step: Number(x.step) || 0 }; } catch(e) {} }
+  let saveT, savedT;
+  function save(quiet){
+    if (!canStore) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ a: S.a, step: S.step, t: Date.now() }));
+      if (!quiet) { const el = $("savedNote"); el.classList.add("show"); clearTimeout(savedT); savedT = setTimeout(() => el.classList.remove("show"), 1400); }
+    } catch(e) {}
+  }
+  const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(save, 300); };
+  addEventListener("pagehide", () => { clearTimeout(saveT); save(true); });
+
+  /* תשובה כטקסט */
+  function answerOf(it){
+    const q = it.q, a = S.a[it.k] || {}, t = q.type;
+    const opt = v => v === "__other" ? (trim(a.o) ? "אחר: " + trim(a.o) : "") : (q.options && q.options[Number(v)] != null ? trim(q.options[Number(v)]) : "");
+    let main = "";
+    if (t === "short" || t === "long") main = trim(a.v);
+    else if (t === "single") main = a.v == null || a.v === "" ? "" : opt(a.v);
+    else if (t === "multi") main = (Array.isArray(a.v) ? a.v : []).map(opt).filter(Boolean).join(", ");
+    else if (t === "scale") main = a.v == null || a.v === "" ? "" : `${a.v} מתוך ${q._max}` + (q.minLabel || q.maxLabel ? ` (${q._min} = ${trim(q.minLabel)}, ${q._max} = ${trim(q.maxLabel)})` : "");
+    else main = ({ yes: "כן", no: "לא", unsure: "לא בטוח/ה" })[a.v] || "";
+    return { main, det: trim(a.d) };
+  }
+  const answered = it => { const r = answerOf(it); return !!(r.main || r.det); };
+  const missingReq = () => ALL.filter(it => it.q.required && !answered(it));
+
+  /* בניית המסכים */
+  const logo = safeUrl(B.logo);
+  const initial = Array.from(trim(B.name) || "?")[0];
+  const lockupHTML = `<div class="lockup">${logo ? `<img src="${esc(logo)}" alt="${esc(B.name || "לוגו")}">` : `<span class="l-init" aria-hidden="true">${esc(initial)}</span>`}<div class="l-txt"><span class="l-name">${esc(B.name)}</span>${B.tagline ? `<span class="l-tag">${esc(B.tagline)}</span>` : ""}</div></div>`;
+  $("lockup").innerHTML = lockupHTML;
+  document.title = `${F.title || "שאלון היכרות"}${C.name ? " · " + C.name : ""}${B.name ? " | " + B.name : ""}`;
+
+  const est = () => { let m = 0; ALL.forEach(({ q }) => { m += q.type === "long" ? 1.5 : q.type === "short" ? .6 : .4; if (q.detail) m += .4; }); return Math.max(5, Math.ceil(m / 5) * 5); };
+  const minutes = Number(F.minutes) > 0 ? Math.round(Number(F.minutes)) : est();
+  const reqCount = ALL.filter(it => it.q.required).length;
+  const cnt = k => k === 1 ? "שאלה אחת" : k + " שאלות";
+
+  function qHTML(it){
+    const q = it.q, id = it.id, t = q.type;
+    const head = `<span class="q-num">${it.n}</span><span class="q-text">${esc(q.q)}</span>${q.required ? '<span class="req">חובה</span>' : ""}`;
+    const desc = []; let dh = "";
+    if (q.hint) { dh += `<p class="q-hint" id="h-${id}">${esc(q.hint)}</p>`; desc.push("h-" + id); }
+    if (q.example) { dh += `<p class="q-ex" id="e-${id}"><span class="ex-l">לדוגמה:</span> ${esc(q.example)}</p>`; desc.push("e-" + id); }
+    const db = desc.length ? ` aria-describedby="${desc.join(" ")}"` : "";
+    const ar = q.required ? ' aria-required="true"' : "";
+    const miss = `<p class="q-miss" hidden>זו שאלת חובה, ועוד אין לה תשובה.</p>`;
+    if (t === "short" || t === "long") {
+      const f = t === "short"
+        ? `<input type="text" class="field" id="in-${id}" data-role="v" autocomplete="off"${db}${ar}>`
+        : `<textarea class="field" id="in-${id}" data-role="v" rows="3"${db}${ar}></textarea>`;
+      return `<div class="q card" id="q-${id}" data-k="${it.k}"><label class="q-label" for="in-${id}">${head}</label>${dh}${f}${miss}</div>`;
+    }
+    let body = "";
+    if (t === "single" || t === "multi") {
+      const typ = t === "single" ? "radio" : "checkbox";
+      const list = q.options.map((o, i) => [String(i), o]);
+      if (q.other) list.push(["__other", "אחר"]);
+      body = `<div class="opts">${list.map(([v, o]) => `<label class="opt"><input type="${typ}" name="n-${id}" value="${v}" data-role="v"><span>${esc(o)}</span></label>`).join("")}</div>`;
+      if (q.other) body += `<div class="other-wrap" hidden><label class="sub-l" for="o-${id}">אחר: פרטו</label><input type="text" class="field" id="o-${id}" data-role="o" autocomplete="off"></div>`;
+    } else if (t === "scale") {
+      let pills = "";
+      for (let v = q._min; v <= q._max; v++) {
+        const lbl = `${v} מתוך ${q._max}` + (v === q._min && q.minLabel ? ", " + q.minLabel : "") + (v === q._max && q.maxLabel ? ", " + q.maxLabel : "");
+        pills += `<label class="pill"><input class="vh" type="radio" name="n-${id}" value="${v}" data-role="v" aria-label="${esc(lbl)}"><span class="pv" aria-hidden="true">${v}</span></label>`;
+      }
+      body = `<div class="scale-wrap"><div class="pills">${pills}</div>${q.minLabel || q.maxLabel ? `<div class="scale-ends" aria-hidden="true"><span>${esc(q.minLabel || "")}</span><span>${esc(q.maxLabel || "")}</span></div>` : ""}</div>`;
+    } else {
+      const list = [["yes", "כן"], ["no", "לא"]]; if (q.unsure !== false) list.push(["unsure", "לא בטוח/ה"]);
+      body = `<div class="pills">${list.map(([v, o]) => `<label class="pill"><input class="vh" type="radio" name="n-${id}" value="${v}" data-role="v"><span class="pv">${o}</span></label>`).join("")}</div>`;
+    }
+    const detail = q.detail ? `<label class="sub-l" for="d-${id}">${esc(q.detail)}</label><textarea class="field small" id="d-${id}" data-role="d" rows="2"></textarea>` : "";
+    const role = t === "multi" ? "" : ` role="radiogroup"${ar}`;
+    return `<div class="q card" id="q-${id}" data-k="${it.k}"><fieldset class="fs" aria-labelledby="lg-${id}"${role}${db}><legend class="q-label" id="lg-${id}">${head}</legend>${dh}${body}${detail}${miss}</fieldset></div>`;
+  }
+
+  const app = $("app");
+  if (!SECS.length) { app.innerHTML = '<div class="card" style="margin-top:28px">אין עדיין שאלות בשאלון.</div>'; return; }
+
+  const waNum = (() => { let d = String(B.whatsapp || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); if (d.startsWith("0")) d = "972" + d.slice(1); return d.length >= 9 ? d : ""; })();
+  const mailTo = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trim(B.email)) ? trim(B.email) : "";
+  const hello = C.contact ? `שלום ${trim(C.contact)},` : "שלום,";
+
+  const html = [];
+  html.push(`<section class="step intro" data-step="0" aria-labelledby="t0">
+    <div class="hero"><p class="kicker">שאלון היכרות${C.name ? " · " + esc(C.name) : ""}</p><div class="rule"></div>
+      <h1 id="t0" tabindex="-1">${esc(F.title || "כמה שאלות לפני שמתחילים")}</h1>
+      <p class="sub">${esc(hello)}${F.intro ? " " + esc(F.intro) : ""}</p>
+      <ul class="facts"><li><b class="num">${minutes}</b>דקות, בערך</li><li><b class="num">${ALL.length}</b>שאלות</li>${reqCount ? `<li><b class="num">${reqCount}</b>מהן חובה</li>` : ""}</ul>
+    </div>
+    <div class="card privacy"><span class="ic">${I_LOCK}</span><div><span class="pv-t">התשובות נשארות אצלכם</span><p>הכל נשמר רק בדפדפן הזה, במכשיר הזה. שום דבר לא נשלח לאף אחד, עד שתבחרו לשלוח בסוף. אפשר לעצור באמצע ולהמשיך אחר כך, מאותו מכשיר.</p></div></div>
+    ${canStore ? "" : '<div class="card warn" role="note">הדפדפן הזה לא שומר תשובות. כדאי למלא הכל בפעם אחת, או לפתוח את השאלון בדפדפן אחר.</div>'}
+    <div class="card toc"><h2>מה בשאלון</h2><ol>${SECS.map(s => `<li><span class="t-name">${esc(s.title)}</span><span class="t-n">${cnt(s.questions.length)}</span></li>`).join("")}</ol></div>
+    <div class="nav"><span class="sp"></span><button type="button" class="btn primary" data-go="1">מתחילים ←</button></div>
+    ${owner ? `<p class="from">השאלון נשלח על ידי <b>${esc(owner)}</b>${trim(B.owner) && trim(B.name) ? " · " + esc(B.name) : ""}</p>` : ""}
+  </section>`);
+
+  SECS.forEach((s, si) => {
+    const i = si + 1, next = i < SECS.length ? SECS[si + 1].title : "";
+    html.push(`<section class="step" data-step="${i}" aria-labelledby="t${i}" hidden>
+      <div class="step-head"><p class="kicker">חלק ${i} מתוך ${SECS.length}</p><div class="rule"></div><h2 id="t${i}" tabindex="-1">${esc(s.title)}</h2>${s.intro ? `<p class="step-intro">${esc(s.intro)}</p>` : ""}</div>
+      <div class="qs">${ALL.filter(it => it.si === si).map(qHTML).join("")}</div>
+      <div class="nav"><button type="button" class="btn ghost" data-go="${i - 1}">→ ${i === 1 ? "לפתיחה" : "הקודם"}</button><button type="button" class="btn primary" data-go="${i + 1}">${next ? "הבא: " + esc(next) : "לסיום ושליחה"} ←</button></div>
+    </section>`);
+  });
+
+  html.push(`<section class="step finish" data-step="${FIN}" aria-labelledby="t${FIN}" hidden>
+    <div class="step-head"><p class="kicker">סיום</p><div class="rule"></div><h2 id="t${FIN}" tabindex="-1">כמעט סיימנו</h2>
+      <p class="step-intro">${esc(F.thanks || "תודה שהקדשתם מזמנכם. נשאר רק לשלוח את התשובות.")}</p></div>
+    <div class="card sum" id="sumBox"></div>
+    <div class="send"><p class="kicker">שליחה</p><div class="rule"></div>
+      <h3>שליחת התשובות${owner ? " אל " + esc(owner) : ""}</h3>
+      <p>בכל דרך, התשובות מועתקות קודם, כדי שאפשר יהיה להדביק אותן.</p>
+      <div class="send-btns">
+        <button type="button" class="btn signal" id="btnCopy">${I_COPY}העתק תשובות</button>
+        ${waNum ? `<button type="button" class="btn on-dark" id="btnWa">${I_CHAT}שליחה בוואטסאפ</button>` : ""}
+        ${mailTo ? `<button type="button" class="btn on-dark" id="btnMail">${I_MAIL}שליחה במייל</button>` : ""}
+      </div>
+      <ul class="how">
+        ${waNum ? `<li><b>וואטסאפ:</b> נפתחת שיחה${owner ? " עם " + esc(owner) : ""}. מדביקים את התשובות אחרי ההודעה, ושולחים. בטלפון: לחיצה ארוכה ואז "הדבק". במחשב: <bdi>Ctrl+V</bdi>.</li>` : ""}
+        ${mailTo ? '<li><b>מייל:</b> נפתח מייל מוכן. אם התשובות ארוכות, יופיע בו רק החלק הראשון: מדביקים את הנוסח המלא בסוף המייל.</li>' : ""}
+        ${!waNum && !mailTo ? `<li>מעתיקים, ושולחים${owner ? " אל " + esc(owner) : ""} בדרך שנוחה לכם.</li>` : ""}
+      </ul>
+    </div>
+    <div class="tools"><button type="button" class="btn ghost" id="btnPrint">${I_PRINT}הדפסה או שמירה כ-PDF</button><button type="button" class="btn ghost danger" id="btnReset">מחיקת התשובות מהמכשיר</button></div>
+    <div class="nav"><button type="button" class="btn ghost" data-go="${FIN - 1}">→ חזרה לשאלות</button></div>
+  </section>`);
+
+  app.innerHTML = html.join("");
+  const STEPS = Array.from(app.querySelectorAll(".step"));
+
+  /* קריאה וכתיבה של תשובות */
+  function grow(ta){ ta.style.height = "auto"; ta.style.height = Math.max(ta.classList.contains("small") ? 62 : 92, ta.scrollHeight + 2) + "px"; }
+  function sync(el){
+    el.querySelectorAll("label.opt").forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+    const ow = el.querySelector(".other-wrap");
+    if (ow) { const oc = el.querySelector('input[value="__other"]'); ow.hidden = !(oc && oc.checked); }
+  }
+  function setMissing(el, on){ el.classList.toggle("missing", on); const m = el.querySelector(".q-miss"); if (m) m.hidden = !on; }
+  function read(el){
+    const it = BYK[el.dataset.k]; if (!it) return;
+    const t = it.q.type, a = {};
+    if (t === "short" || t === "long") a.v = el.querySelector('[data-role="v"]').value;
+    else if (t === "multi") a.v = Array.from(el.querySelectorAll('input[data-role="v"]:checked')).map(x => x.value);
+    else { const c = el.querySelector('input[data-role="v"]:checked'); a.v = c ? (t === "scale" ? Number(c.value) : c.value) : null; }
+    const o = el.querySelector('[data-role="o"]'); if (o) a.o = o.value;
+    const d = el.querySelector('[data-role="d"]'); if (d) a.d = d.value;
+    S.a[it.k] = a;
+    sync(el);
+    if (answered(it)) setMissing(el, false);
+    saveSoon(); progress();
+  }
+  function restore(){
+    ALL.forEach(it => {
+      const el = $("q-" + it.id), a = S.a[it.k] || {}, t = it.q.type;
+      if (t === "short" || t === "long") el.querySelector('[data-role="v"]').value = a.v == null ? "" : String(a.v);
+      else {
+        const vals = (t === "multi" ? (Array.isArray(a.v) ? a.v : []) : (a.v == null ? [] : [a.v])).map(String);
+        el.querySelectorAll('input[data-role="v"]').forEach(x => { x.checked = vals.includes(x.value); });
+      }
+      const o = el.querySelector('[data-role="o"]'); if (o) o.value = a.o || "";
+      const d = el.querySelector('[data-role="d"]'); if (d) d.value = a.d || "";
+      sync(el);
+    });
+    progress();
+  }
+  function progress(){
+    const total = ALL.length, done = ALL.filter(answered).length, pct = total ? Math.round(done / total * 100) : 0;
+    $("barFill").style.width = pct + "%";
+    const bar = $("bar"); bar.setAttribute("aria-valuenow", String(pct)); bar.setAttribute("aria-valuetext", `${done} מתוך ${total} שאלות נענו`);
+    $("progCount").textContent = `${done}/${total} נענו`;
+  }
+
+  /* ניווט בין החלקים */
+  function go(i, opt){
+    opt = opt || {};
+    i = Math.max(0, Math.min(FIN, Number(i) || 0));
+    S.step = i; if (!opt.initial) save(true);
+    STEPS.forEach((el, j) => { el.hidden = j !== i; });
+    $("prog").hidden = i === 0;
+    $("stepLabel").innerHTML = i === 0 ? "" : i === FIN ? "<b>סיום ושליחה</b>" : `חלק <b class="num">${i}</b> מתוך <span class="num">${SECS.length}</span>`;
+    STEPS[i].querySelectorAll("textarea").forEach(grow);
+    if (i === FIN) renderFinish();
+    if (opt.target) {
+      const t = $(opt.target);
+      if (t) { t.scrollIntoView({ block: "start" }); const f = t.querySelector("input, textarea"); if (f) f.focus({ preventScroll: true }); return; }
+    }
+    window.scrollTo(0, 0);
+    if (!opt.initial) { const h = STEPS[i].querySelector("h1, h2"); if (h) h.focus({ preventScroll: true }); }
+  }
+  function renderFinish(){
+    const total = ALL.length, done = ALL.filter(answered).length, miss = missingReq();
+    ALL.forEach(it => { if (it.q.required) setMissing($("q-" + it.id), !answered(it)); });
+    let status;
+    if (miss.length) status = `<div class="miss-box"><b>חסרות תשובות לשאלות חובה.</b> אפשר לשלוח גם כך, אבל עדיף להשלים:<div class="jumps">${miss.map(it => `<button type="button" class="chip" data-jump="${it.k}">שאלה ${it.n}</button>`).join("")}</div></div>`;
+    else if (!done) status = '<p class="ok-note">עוד לא נענתה אף שאלה.</p>';
+    else status = `<p class="ok-note">${done === total ? "עניתם על הכל. תודה!" : "כל שאלות החובה נענו. השאר לא חובה."}</p>`;
+    $("sumBox").innerHTML = `<p class="sum-top">נענו <b class="num">${done}</b> מתוך <b class="num">${total}</b> שאלות</p>${status}` +
+      `<ul class="sec-sum">${SECS.map((s, si) => { const its = ALL.filter(x => x.si === si), d = its.filter(answered).length;
+        return `<li><span class="s-name">${esc(s.title)}</span><span class="s-n num">${d}/${its.length}</span><button type="button" class="btn link" data-go="${si + 1}" aria-label="עריכה: ${esc(s.title)}">עריכה</button></li>`; }).join("")}</ul>`;
+  }
+  function jump(k){ const it = BYK[k]; if (it) go(it.si + 1, { target: "q-" + it.id }); }
+
+  /* טקסט נקי של כל התשובות */
+  function buildText(){
+    const total = ALL.length, done = ALL.filter(answered).length, L = [];
+    L.push(`${trim(F.title) || "שאלון היכרות"}${C.name ? ": " + trim(C.name) : ""}`);
+    if (C.contact) L.push(`איש קשר: ${trim(C.contact)}`);
+    L.push(`תאריך: ${today} · נענו ${done} מתוך ${total} שאלות`);
+    SECS.forEach((s, si) => {
+      L.push("", `=== ${trim(s.title)} ===`);
+      ALL.filter(x => x.si === si).forEach(it => {
+        const r = answerOf(it);
+        L.push("", `${it.n}. ${trim(it.q.q)}`);
+        if (r.main) L.push(`תשובה: ${r.main}`);
+        if (r.det) L.push(`פירוט: ${r.det}`);
+        if (!r.main && !r.det) L.push("תשובה: (לא נענתה)");
+      });
+    });
+    return L.join("\n");
+  }
+
+  /* העתקה: קודם העתקה מיידית, אחר כך ממשק הלוח, ובסוף העתקה ידנית */
+  function copySync(text){
+    const active = document.activeElement, ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("aria-hidden", "true");
+    ta.style.cssText = "position:fixed;top:0;right:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px";
+    document.body.appendChild(ta);
+    let ok = false;
+    try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand("copy"); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    if (active && active.focus) active.focus({ preventScroll: true });
+    return !!ok;
+  }
+  function copyAny(text, onOk, onFail){
+    if (copySync(text)) { onOk(); return true; }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(onOk, onFail); return "pending"; }
+    onFail(); return false;
+  }
+  function manual(text, href, label){
+    const dlg = $("manual"), ta = $("mText"), a = $("mGo");
+    ta.value = text; $("mStatus").textContent = "";
+    if (href) { a.href = href; a.textContent = label; a.target = href.startsWith("mailto:") ? "_self" : "_blank"; a.hidden = false; } else a.hidden = true;
+    if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
+    ta.focus(); ta.select();
+  }
+  $("mCopy").addEventListener("click", () => copyAny($("mText").value, () => { $("mStatus").textContent = "הועתק ✓"; }, () => { $("mText").select(); $("mStatus").textContent = "סמנו את הטקסט והעתיקו ידנית."; }));
+  $("mClose").addEventListener("click", () => { const d = $("manual"); if (typeof d.close === "function") d.close(); else d.removeAttribute("open"); });
+
+  function doCopy(){
+    const text = buildText(), miss = missingReq().map(it => it.n);
+    copyAny(text, () => toast(miss.length ? `התשובות הועתקו. שימו לב: חסרות תשובות לשאלות חובה (${miss.join(", ")}).` : "התשובות הועתקו. אפשר להדביק אותן בוואטסאפ, במייל או בכל מקום."), () => manual(text));
+  }
+  function doWa(){
+    const text = buildText();
+    const msg = `היי${first ? " " + first : ""}, סיימתי למלא את השאלון${C.name ? " של " + trim(C.name) : ""}. התשובות כאן:\n\n`;
+    const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+    const r = copyAny(text, () => toast("התשובות הועתקו. בצ'אט שנפתח: הדביקו אותן אחרי ההודעה, ושלחו."), () => manual(text, url, "פתיחת וואטסאפ"));
+    if (r !== false) window.open(url, "_blank", "noopener");
+  }
+  /* מייל: גוף ההודעה נחתך בבטחה לפי שורות שלמות, כדי שהקישור לא יהיה ארוך מדי */
+  function mailUrl(text){
+    const LIMIT = matchMedia("(pointer: coarse)").matches ? 12000 : 1900;
+    const enc = s => encodeURIComponent(s.replace(/\r?\n/g, "\r\n"));
+    const base = `mailto:${mailTo}?subject=${enc(`תשובות לשאלון${C.name ? ": " + trim(C.name) : ""}`)}&body=`;
+    const head = `${first ? "שלום " + first : "שלום"},\nאלה התשובות שלי לשאלון.\n\n`;
+    const full = base + enc(head + text);
+    if (full.length <= LIMIT) return { url: full, cut: false };
+    const note = "התשובות ארוכות, ולכן המייל מציג רק את ההתחלה. הנוסח המלא כבר הועתק: הדביקו אותו בסוף המייל.\n\n";
+    const tail = "\n[המשך התשובות: להדביק כאן]";
+    let used = (base + enc(head + note) + enc(tail)).length, body = head + note;
+    for (const line of text.split("\n")) { const add = enc(line + "\n").length; if (used + add > LIMIT) break; used += add; body += line + "\n"; }
+    let url = base + enc(body + tail);
+    if (url.length > LIMIT) url = base + enc(note.trim());
+    return { url, cut: true };
+  }
+  function doMail(){
+    const text = buildText(), m = mailUrl(text);
+    const r = copyAny(text, () => toast(m.cut ? "נפתח מייל עם תחילת התשובות. הנוסח המלא הועתק: הדביקו אותו בסוף המייל." : "נפתח מייל מוכן עם התשובות. הן גם הועתקו, ליתר ביטחון."), () => manual(text, m.url, "פתיחת המייל"));
+    if (r !== false) location.href = m.url;
+  }
+
+  /* הדפסה: שאלות ותשובות. שאלה בלי תשובה מקבלת מקום לכתיבה ביד */
+  function optsLine(q){
+    if (q.type === "single" || q.type === "multi") return q.options.map(trim).concat(q.other ? ["אחר: ________"] : []).join("  ·  ");
+    if (q.type === "scale") { const a = []; for (let v = q._min; v <= q._max; v++) a.push(v); return a.join("   ") + (q.minLabel || q.maxLabel ? `   (${q._min} = ${trim(q.minLabel)}, ${q._max} = ${trim(q.maxLabel)})` : ""); }
+    if (q.type === "yesno") return "כן  ·  לא" + (q.unsure !== false ? "  ·  לא בטוח/ה" : "");
+    return "";
+  }
+  function buildPrint(){
+    const body = SECS.map((s, si) => `<section class="p-sec"><h2>${esc(s.title)}</h2>${ALL.filter(x => x.si === si).map(it => {
+      const r = answerOf(it), ol = optsLine(it.q);
+      const ans = r.main || r.det
+        ? `${r.main ? `<p class="p-a">${esc(r.main)}</p>` : ""}${r.det ? `<p class="p-a"><b>פירוט:</b> ${esc(r.det)}</p>` : ""}`
+        : `${ol ? `<p class="p-opts">${esc(ol)}</p>` : ""}<div class="p-blank${it.q.type === "long" || it.q.detail ? " tall" : ""}"></div>`;
+      return `<div class="p-q"><p class="p-qt"><span class="num">${it.n}.</span> ${esc(it.q.q)}</p>${ans}</div>`;
+    }).join("")}</section>`).join("");
+    $("printout").innerHTML = `<div class="p-head">${lockupHTML}<div class="p-meta"><b>${esc(F.title || "שאלון היכרות")}</b>${C.name ? "<br>" + esc(C.name) : ""}<br><span class="num">${esc(today)}</span></div></div>${body}`;
+  }
+  addEventListener("beforeprint", buildPrint);
+  function doPrint(){ buildPrint(); window.print(); }
+
+  function doReset(){
+    if (!confirm("למחוק את כל התשובות מהמכשיר הזה? אי אפשר לשחזר אותן.")) return;
+    S = { a: {}, step: 0 };
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    restore();
+    ALL.forEach(it => setMissing($("q-" + it.id), false));
+    go(0, { initial: true });
+    toast("התשובות נמחקו מהמכשיר.");
+  }
+
+  let toastT;
+  function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 4500); }
+
+  /* אירועים */
+  app.addEventListener("input", e => { const el = e.target.closest(".q"); if (!el) return; if (e.target.tagName === "TEXTAREA") grow(e.target); read(el); });
+  app.addEventListener("change", e => { const el = e.target.closest(".q"); if (el) read(el); });
+  app.addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if (g) { go(g.dataset.go); return; }
+    const j = e.target.closest("[data-jump]"); if (j) { jump(j.dataset.jump); return; }
+    if (e.target.closest("#btnCopy")) doCopy();
+    else if (e.target.closest("#btnWa")) doWa();
+    else if (e.target.closest("#btnMail")) doMail();
+    else if (e.target.closest("#btnPrint")) doPrint();
+    else if (e.target.closest("#btnReset")) doReset();
+  });
+
+  restore();
+  if (S.step > 0 && S.step <= FIN) { go(S.step, { initial: true }); toast("ממשיכים מאיפה שעצרתם. התשובות נשמרו."); }
+  else go(0, { initial: true });
+})();
+</script>
+</body>
+</html>
